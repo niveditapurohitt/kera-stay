@@ -9,6 +9,8 @@ npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
 ```
 
+Vercel uses `vercel.json` to route product and checkout URLs through the React app.
+
 ## Where things are
 - `public/models/` – the three `.glb` files, used exactly as supplied (no re-export).
 - `src/data.js` – all copy, model placement, and the **Collection** content (names, sizes, taglines, prices, links).
