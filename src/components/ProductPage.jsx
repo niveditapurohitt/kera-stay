@@ -1,20 +1,10 @@
-import { useEffect, useState } from 'react'
 import { SHOW_PRICE, VIEWS, formatINR } from '../data.js'
-import { renderSnapshots } from '../scene/snapshots.js'
 import { useCart } from '../cart/CartContext.jsx'
+import ProductViewer from './ProductViewer.jsx'
 
 export default function ProductPage({ product }) {
-  const [image, setImage] = useState('')
   const { add, count, openCart } = useCart()
   const details = VIEWS.find((view) => view.id === product.key)
-
-  useEffect(() => {
-    let cancelled = false
-    renderSnapshots([product.key], (key, url) => {
-      if (!cancelled && key === product.key) setImage(url || '')
-    })
-    return () => { cancelled = true }
-  }, [product.key])
 
   if (!details) return null
 
@@ -36,7 +26,7 @@ export default function ProductPage({ product }) {
 
       <section className="product-hero">
         <div className="product-image">
-          {image ? <img src={image} alt={product.name} /> : <div className="product-image-ph" aria-hidden="true" />}
+          <ProductViewer productKey={product.key} name={product.name} />
           <span className="product-no">{product.no}</span>
         </div>
         <div className="product-copy">
